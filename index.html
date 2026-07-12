@@ -1,0 +1,428 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px 'Helvetica Neue'; min-height: 15.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ja"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;一次関数まなびツール 〜お金の増え方ルール〜&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--pink:#ff5c8a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--pink-light:#ffe3ec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--pink-mid:#ffb6c9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--green:#3aa76d;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--green-light:#e3f7ec;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--gold:#e0a800;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--bg:#fff7f9;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--card:#ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>--ink:#4a3b3f;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>*{box-sizing:border-box;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:"Hiragino Maru Gothic Pro","Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:linear-gradient(180deg,#fff0f5,#fff7f9 300px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--ink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{max-width:1000px;margin:0 auto;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:20px 16px 28px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header h1{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:clamp(22px,4vw,34px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 0 6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header p{margin:0;color:#8a6b74;font-size:14px;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:2px solid var(--pink-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:20px 22px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 4px 14px rgba(255,140,170,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.card h2{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0 0 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:8px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.badge{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:26px;height:26px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:none;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.story-box{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--pink-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:14px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1.7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.story-box b{color:var(--pink);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.controls{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:20px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:10px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.control{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:1 1 260px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--green-light);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.control label{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:var(--green);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.control input[type=range]{width:100%;accent-color:var(--green);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.control .val{color:var(--pink);font-weight:bold;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.formula{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:clamp(24px,5vw,36px);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:16px 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.formula .a{color:var(--green);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.formula .b{color:var(--pink);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.legend{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:13px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:6px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.legend span{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:4px 10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.legend .a{background:var(--green-light);color:var(--green);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.legend .b{background:var(--pink-light);color:var(--pink);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svg{width:100%;height:auto;display:block;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-collapse:collapse;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>th,td{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid #ffd7e2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:8px 4px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>th{background:var(--pink-light);color:var(--pink);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>td.y-row{background:var(--green-light);color:var(--green);font-weight:bold;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.tip{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:#fff8e1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:1px solid #ffe082;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:10px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.quiz-q{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1.8;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.quiz-inputs{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex-wrap:wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>align-items:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-bottom:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.quiz-inputs label{font-size:14px;font-weight:bold;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.quiz-inputs input{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:90px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:6px 8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:2px solid var(--pink-mid);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:8px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:15px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--pink);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border:none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:9px 18px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:transform .1s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button:hover{transform:translateY(-1px);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>button.secondary{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--green);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>#quiz-result{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:15px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-weight:bold;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>min-height:24px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ok{color:var(--green);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.ng{color:var(--pink);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-grid{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:grid;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>grid-template-columns:1fr 1fr;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>gap:12px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width:560px){.summary-grid{grid-template-columns:1fr;}}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-grid .box{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>border-radius:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:12px 14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>line-height:1.6;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-grid .box.a{background:var(--green-light);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.summary-grid .box.b{background:var(--pink-light);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>text-align:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#a98b93;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-size:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin-top:10px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding-bottom:20px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;💰 一次関数は「お金の増え方ルール」&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;スタートのお金と、ふえるスピードを見つけよう！ スライダーを動かして確かめてみよう。&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 1. ストーリー --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;1&lt;/span&gt;ストーリーで考えよう&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="story-box" id="story-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>七海さんは、おこづかいをもらって、毎日同じ金額ずつ貯金しています。&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>最初に &lt;b&gt;&lt;span id="story-b"&gt;500&lt;/span&gt;円&lt;/b&gt; もらって、毎日 &lt;b&gt;&lt;span id="story-a"&gt;120&lt;/span&gt;円&lt;/b&gt; ずつ貯金する。</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;b：スタートのお金（最初にもらう金額） &lt;span class="val" id="b-val"&gt;500円&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="range" id="b-slider" min="0" max="2000" step="50" value="500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="control"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;a：ふえるスピード（1日でふえる金額） &lt;span class="val" id="a-val"&gt;120円&lt;/span&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;input type="range" id="a-slider" min="-100" max="500" step="10" value="120"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 2. 公式 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;2&lt;/span&gt;一次関数の公式&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="formula"&gt;y = &lt;span class="a" id="f-a"&gt;120&lt;/span&gt;x + &lt;span class="b" id="f-b"&gt;500&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="legend"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="a"&gt;a（ふえるスピード・傾き）＝1日でどれだけふえるか&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="b"&gt;b（スタートのお金・切片）＝最初に持っているお金&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="text-align:center;font-size:13px;color:#8a6b74;margin:6px 0 0;"&gt;x＝日数　y＝その日の持っているお金&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 3. グラフ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;3&lt;/span&gt;グラフにすると？&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;svg id="graph" viewBox="0 0 640 380"&gt;&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tip" id="graph-tip"&gt;まっすぐな線になるよ！このグラフでは、x が 1 増えると y が 120 ずつ増えていくよ。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 4. 表 --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;4&lt;/span&gt;表で見てみよう&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table id="value-table"&gt;&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tip" id="table-tip"&gt;毎日 120 円ずつふえているね！&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 5. クイズ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;5&lt;/span&gt;クイズにちょうせん！&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="quiz-q" id="quiz-q"&gt;表を見て、a（ふえるスピード）と b（スタートのお金）を当ててみよう！&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;table id="quiz-table" style="margin-bottom:14px;"&gt;&lt;/table&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="quiz-inputs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;a = &lt;input type="number" id="quiz-a-input"&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;label&gt;b = &lt;input type="number" id="quiz-b-input"&gt;&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onclick="checkQuiz()"&gt;こたえ合わせ&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="secondary" onclick="newQuiz()"&gt;つぎの問題&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="quiz-result"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- 6. まとめ --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;&lt;span class="badge"&gt;6&lt;/span&gt;まとめ&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="summary-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="box a"&gt;&lt;b&gt;a（ふえるスピード）&lt;/b&gt;&lt;br&gt;1日でどれだけふえるか＝グラフの傾き。表でとなり合う y の差を見ればわかる。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="box b"&gt;&lt;b&gt;b（スタートのお金）&lt;/b&gt;&lt;br&gt;最初に持っているお金＝グラフが y 軸と交わる点（x=0 のときの y）。&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tip"&gt;★ 大事なこと → 「スタートはどこ？」「1日でどれだけふえる？」を見つけよう！&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;一次関数まなびツール — スライダーを動かして a と b の意味を体感しよう&lt;/footer&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">const bSlider = document.getElementById('b-slider');</p>
+<p class="p1">const aSlider = document.getElementById('a-slider');</p>
+<p class="p1">const bVal = document.getElementById('b-val');</p>
+<p class="p1">const aVal = document.getElementById('a-val');</p>
+<p class="p1">const storyA = document.getElementById('story-a');</p>
+<p class="p1">const storyB = document.getElementById('story-b');</p>
+<p class="p1">const fA = document.getElementById('f-a');</p>
+<p class="p1">const fB = document.getElementById('f-b');</p>
+<p class="p1">const graphTip = document.getElementById('graph-tip');</p>
+<p class="p1">const tableTip = document.getElementById('table-tip');</p>
+<p class="p2"><br></p>
+<p class="p1">function fmt(n){ return n.toLocaleString(); }</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = parseInt(aSlider.value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const b = parseInt(bSlider.value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>aVal.textContent = a + '円';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bVal.textContent = b + '円';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>storyA.textContent = a;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>storyB.textContent = b;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fA.textContent = a;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>fB.textContent = b;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const aWord = a &gt;= 0 ? `1日で ${a} 円ずつふえる` : `1日で ${Math.abs(a)} 円ずつへる`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>graphTip.textContent = `まっすぐな線になるよ！このグラフでは、x が 1 増えると y が ${a} ずつ${a&gt;=0?'増え':'減り'}ていくよ。（${aWord}）`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>tableTip.textContent = `毎日 ${a} 円ずつ${a&gt;=0?'ふえて':'へって'}いるね！`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawGraph(a,b);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>drawTable(a,b);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawGraph(a,b){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const svg = document.getElementById('graph');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const W=640,H=380,padL=55,padR=20,padT=20,padB=40;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const xMax=10;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const points=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let x=0;x&lt;=xMax;x++) points.push([x, a*x+b]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ys = points.map(p=&gt;p[1]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let yMin = Math.min(0,...ys);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let yMax = Math.max(...ys,100);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// padding on y range</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const range = yMax-yMin || 100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>yMin -= range*0.1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>yMax += range*0.1;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const xScale = x =&gt; padL + (x/xMax)*(W-padL-padR);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const yScale = y =&gt; H-padB - ((y-yMin)/(yMax-yMin))*(H-padT-padB);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>let svgContent = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// grid + axes</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let x=0;x&lt;=xMax;x+=2){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svgContent += `&lt;line x1="${xScale(x)}" y1="${padT}" x2="${xScale(x)}" y2="${H-padB}" stroke="#ffe3ec" stroke-width="1"/&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svgContent += `&lt;text x="${xScale(x)}" y="${H-padB+18}" font-size="11" fill="#8a6b74" text-anchor="middle"&gt;${x}&lt;/text&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const yStep = Math.ceil((yMax-yMin)/6/50)*50 || 50;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let y=Math.ceil(yMin/yStep)*yStep; y&lt;=yMax; y+=yStep){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svgContent += `&lt;line x1="${padL}" y1="${yScale(y)}" x2="${W-padR}" y2="${yScale(y)}" stroke="#ffe3ec" stroke-width="1"/&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svgContent += `&lt;text x="${padL-8}" y="${yScale(y)+4}" font-size="11" fill="#8a6b74" text-anchor="end"&gt;${fmt(y)}&lt;/text&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// axes labels</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;text x="${W-padR}" y="${H-padB+30}" font-size="12" fill="#4a3b3f" text-anchor="end"&gt;x（日）&lt;/text&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;text x="10" y="${padT+4}" font-size="12" fill="#4a3b3f"&gt;y（円）&lt;/text&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// axis lines</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H-padB}" stroke="#4a3b3f" stroke-width="1.5"/&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;line x1="${padL}" y1="${H-padB}" x2="${W-padR}" y2="${H-padB}" stroke="#4a3b3f" stroke-width="1.5"/&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// line</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const pathD = points.map((p,i)=&gt;`${i===0?'M':'L'} ${xScale(p[0]).toFixed(1)} ${yScale(p[1]).toFixed(1)}`).join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;path d="${pathD}" fill="none" stroke="#ff5c8a" stroke-width="3" stroke-linecap="round"/&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// points</p>
+<p class="p1"><span class="Apple-converted-space">  </span>points.forEach(p=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>svgContent += `&lt;circle cx="${xScale(p[0]).toFixed(1)}" cy="${yScale(p[1]).toFixed(1)}" r="4" fill="#ff5c8a"/&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// b marker</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;circle cx="${xScale(0).toFixed(1)}" cy="${yScale(b).toFixed(1)}" r="6" fill="#3aa76d" stroke="#fff" stroke-width="2"/&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svgContent += `&lt;text x="${xScale(0)+10}" y="${yScale(b)-8}" font-size="12" fill="#3aa76d" font-weight="bold"&gt;b=${fmt(b)}&lt;/text&gt;`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>svg.setAttribute('viewBox',`0 0 ${W} ${H}`);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>svg.innerHTML = svgContent;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function drawTable(a,b){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const table = document.getElementById('value-table');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const xs=[0,1,2,3,4,5,6];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let head = '&lt;tr&gt;&lt;th&gt;日数 x（日）&lt;/th&gt;' + xs.map(x=&gt;`&lt;th&gt;${x}&lt;/th&gt;`).join('') + '&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let row = '&lt;tr&gt;&lt;td&gt;お金 y（円）&lt;/td&gt;' + xs.map(x=&gt;`&lt;td class="y-row"&gt;${fmt(a*x+b)}&lt;/td&gt;`).join('') + '&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table.innerHTML = head+row;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">bSlider.addEventListener('input', render);</p>
+<p class="p1">aSlider.addEventListener('input', render);</p>
+<p class="p1">render();</p>
+<p class="p2"><br></p>
+<p class="p1">// ---- Quiz ----</p>
+<p class="p1">let quizA, quizB;</p>
+<p class="p1">function newQuiz(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>quizA = (Math.floor(Math.random()*10)+1) * 10; // 10..100 step10</p>
+<p class="p1"><span class="Apple-converted-space">  </span>quizB = Math.floor(Math.random()*20)*50; // 0..950 step50</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const xs=[0,1,2,3,4];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const table = document.getElementById('quiz-table');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let head = '&lt;tr&gt;&lt;th&gt;日数 x（日）&lt;/th&gt;' + xs.map(x=&gt;`&lt;th&gt;${x}&lt;/th&gt;`).join('') + '&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let row = '&lt;tr&gt;&lt;td&gt;お金 y（円）&lt;/td&gt;' + xs.map(x=&gt;`&lt;td class="y-row"&gt;${fmt(quizA*x+quizB)}&lt;/td&gt;`).join('') + '&lt;/tr&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>table.innerHTML = head+row;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('quiz-a-input').value='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('quiz-b-input').value='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('quiz-result').innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('quiz-q').textContent = '表を見て、a（ふえるスピード）と b（スタートのお金）を当ててみよう！';</p>
+<p class="p1">}</p>
+<p class="p1">function checkQuiz(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ua = parseInt(document.getElementById('quiz-a-input').value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ub = parseInt(document.getElementById('quiz-b-input').value,10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const result = document.getElementById('quiz-result');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(isNaN(ua)||isNaN(ub)){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>result.innerHTML = '&lt;span class="ng"&gt;a と b の両方に数字を入れてね！&lt;/span&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(ua===quizA &amp;&amp; ub===quizB){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>result.innerHTML = `&lt;span class="ok"&gt;🎉 正解！ y = ${quizA}x + ${quizB} だよ！&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>result.innerHTML = `&lt;span class="ng"&gt;おしい！正解は a=${quizA}, b=${quizB}（y = ${quizA}x + ${quizB}）だよ。表のx=0の値がb、隣どうしの差がa！&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p1">newQuiz();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
